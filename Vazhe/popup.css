@@ -1,0 +1,228 @@
+body{width:376px;min-width:340px;padding:11px 18px 8px;font:500 15px/1.5 var(--english)}
+.row{font-size:15px}
+.top{margin-bottom:9px}
+.target-picker{margin-bottom:10px;padding-inline:2px;gap:10px}
+.target-picker span{margin-inline-end:auto}
+.target-picker select{flex:0 1 195px}
+.power{display:flex;align-items:center;gap:9px;cursor:pointer;color:var(--green);font:700 14px/1.4 var(--english)}
+.power span:lang(fa){font:650 15px/1.5 var(--persian)}
+.power:has(:not(:checked).toggle){color:var(--muted)}
+.toggle{appearance:none;flex:0 0 auto;width:36px;height:21px;cursor:pointer;margin:0;padding:3px;background:#bcc7c1;border-radius:20px;transition:background .15s}
+.power .toggle{width:40px;height:23px}
+.toggle::before{display:block;content:"";height:100%;aspect-ratio:1;background:white;border-radius:50%;box-shadow:0 1px 3px #173b3733;transition:transform .15s}
+.toggle:checked{background:var(--green)}
+.toggle:checked::before{transform:translateX(100%)}
+[dir="rtl"] .toggle:checked::before{transform:translateX(-100%)}
+.toggle:focus-visible{outline-offset:3px}
+.scene{height:147px;border-radius:15px;padding-bottom:13px}
+.sub{font-size:17px;font-weight:650;line-height:1.45;padding:3px 8px;white-space:nowrap}
+.sub button{font:inherit;letter-spacing:inherit;text-shadow:inherit;cursor:default;outline-offset:1px}
+.sub.clickable button{cursor:pointer}
+.sub button:focus-visible{outline:2px solid #ffcf70;outline-offset:0}
+figcaption{margin:5px 0 2px;min-height:20px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:13px;color:var(--muted)}
+figcaption:lang(fa){font-size:14px;line-height:20px}
+.rows{margin-top:2px}
+.row{display:flex;align-items:center;gap:12px;min-height:37px;cursor:pointer;font-weight:600;padding:5px 2px;border-bottom:1px solid var(--line)}
+.row:last-child{cursor:default;min-height:43px;border:0}
+.row>svg{color:var(--green)}
+.label{flex:1;letter-spacing:-.15px}
+.label:lang(fa){font-weight:550;font-size:16px;letter-spacing:0}
+label.row:hover .label{color:var(--green)}
+.size{border-radius:9px;border:1px solid #d9e2da;overflow:hidden;background:#fff;display:grid;grid-template-columns:28px 30px 28px;align-items:center;height:30px;text-align:center}
+.size button{display:grid;place-items:center;height:100%;color:var(--green)}
+.size button:hover:not(:disabled){background:var(--light)}
+.size button:focus-visible{outline-offset:-3px}
+.size output{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.size output:lang(fa){font-size:16px}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px 10px;font-size:14px;border-top:1px solid var(--line);padding:5px 2px 0}
+#warning{font-size:13px;color:#a2392f}
+body{width:384px;padding-block:11px 9px}
+.modes,.tabs,#review,#siteRow,.rangeLabel,.positionRow,#resetPosition,.offline{display:flex;align-items:center;gap:6px}
+.modes{justify-content:space-between;margin:4px 0 12px;font-size:14px;font-weight:680}
+.tabs{background:#eaf0ea;padding:3px;border-radius:10px;gap:1px}
+.tabs button,#leitnerTab{border-radius:8px;padding:4px 8px;color:var(--muted);min-height:29px;display:inline-flex;align-items:center;justify-content:center}
+#leitnerTab{color:var(--green)}
+#leitnerTab:hover,#leitnerTab:focus-visible{background:white}
+.modes,.tabs,#review{white-space:nowrap}
+.modes:has(#savedCount:not([hidden])) .tabs :is(button,#leitnerTab){padding-inline:5px}
+.tabs button[aria-pressed=true]{color:var(--green);background:#fff;box-shadow:0 1px 4px #1031241c}
+.tabs button:lang(fa),#review:lang(fa){font-size:15px;line-height:1.45}
+.tabs :is(button,#leitnerTab):lang(fa){padding-inline:9px;font-size:15px;line-height:1.45}
+#review{gap:5px;padding:4px 0;color:#714808}
+#review:hover span{text-decoration:underline;text-underline-offset:3px}
+#review svg{fill:#fac853;stroke:#976211}
+#savedCount{background:#ffefc8;border-radius:15px;font-size:12px;min-width:20px;padding:1px 5px;text-align:center}
+#siteRow{border-radius:11px;justify-content:space-between;padding:7px 10px;background:#eef5ef;margin-bottom:10px}
+#siteRow div{min-width:0}#siteRow b,#siteRow span{display:block;font-size:13px;line-height:1.4}
+#siteRow b{font-family:var(--english);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#siteRow span{color:var(--muted);font-size:12px}
+#siteChoice{appearance:none;width:100%;min-width:0;max-width:205px;text-overflow:ellipsis;outline-color:var(--green);color:var(--ink);border:0;padding:1px 22px 1px 0;cursor:pointer;background:transparent url("icons/chevron.svg") no-repeat right 3px center/14px;font:700 13px/1.35 var(--english)}
+#siteChoice:focus-visible{outline:2px solid var(--green);border-radius:4px}
+#siteButton{border-radius:8px;padding:6px 11px;white-space:nowrap;color:white;background:var(--green);font-size:13px;font-weight:650}
+#siteButton.active{background:white;color:var(--green);box-shadow:inset 0 0 0 1px #cadaD2}
+#siteButton:hover{filter:brightness(.94)}
+#wordPane .scene{height:143px}
+.row{min-height:35px;padding:4px 2px}.row:last-child{min-height:40px}
+body:has(#siteRow:not([hidden])) #wordPane .scene{height:133px}
+body:has(#siteRow:not([hidden])) #wordPane .row{min-height:32px;padding-block:2px}
+body:has(#siteRow:not([hidden])) #wordPane .row:last-child{min-height:36px}
+body:has(#siteRow:not([hidden])) #dual{height:119px}
+body:has(#siteRow:not([hidden])) #linePane .offline{padding-block:6px}
+#linePane>.row{padding:0 2px 9px;font-size:16px;border:0}
+#dual{flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:143px;overflow:hidden}
+#lineSample{font:600 25px/1.45 var(--persian);padding:1px 10px;text-shadow:0 1px 3px #001a12;color:#fffdf2;background:rgba(7,18,18,.86);border-radius:7px;white-space:nowrap}
+.rangeLabel,.positionRow{justify-content:space-between;font-weight:620;padding:12px 2px 4px}
+#currentLineSize{font-weight:720;color:var(--green);font-variant-numeric:tabular-nums}
+#subtitleSize{width:100%;accent-color:var(--green);cursor:pointer;margin:3px 0;display:block}
+.positionRow{border-top:1px solid var(--line);padding-top:9px;margin-top:11px}
+#resetPosition{font-size:14px;font-weight:650;color:var(--green);border-radius:8px;padding:4px 9px;background:var(--light)}
+#resetPosition:disabled{opacity:.65}
+.help,.offline{line-height:1.45;color:var(--muted);font-size:13px;padding:2px}
+.help:lang(fa),.offline:lang(fa){font-size:14px}
+.offline{font-weight:550;color:var(--green);gap:8px;background:#eef5ef;border-radius:10px;padding:9px 10px;margin:6px 0}
+body{margin-inline:auto}
+/* Allow for the extra controls on video pages, keeping the footer in view. */
+body:has(#potControl:not([hidden]),#siteRow:not([hidden])){
+ padding-block:7px;
+ .top{margin-bottom:5px}
+ .modes{margin-block:3px 6px}
+ .target-picker{margin-bottom:6px}
+ .rangeLabel{padding-block:6px 2px}
+ .positionRow{margin-top:6px;padding-top:5px}
+ .offline{margin-block:6px;padding-block:6px}
+}
+body:has(#potControl:not([hidden])) #wordPane .scene{height:130px}
+body:has(#potControl:not([hidden])) #dual{height:128px}
+/* The toolbar can be shorter than the browser's nominal popup limit. */
+@media(max-height:598px){
+ body{padding-block:7px 5px}
+ .top{margin-bottom:5px}
+ .modes{margin-block:2px 7px}
+ .target-picker{margin-bottom:6px}
+ .row{padding-block:3px;min-height:33px}
+ .row:last-child{min-height:37px}
+ #wordPane .scene{height:131px;padding-bottom:10px}
+ figcaption{margin-block:3px 1px}
+ footer{padding-top:3px}
+ #linePane>.row{min-height:30px;padding-bottom:5px}
+ #dual{height:125px;gap:4px;padding-bottom:9px}
+ .rangeLabel{padding-block:6px 2px}
+ .positionRow{margin-top:6px;padding-block:5px 2px}
+ .offline{margin-block:6px;padding-block:6px}
+ #siteRow{margin-bottom:6px;padding-block:4px}
+ body:has(#siteRow:not([hidden])) figcaption{display:none}
+ body:has(#siteRow:not([hidden])) #wordPane .scene{height:122px}
+ body:has(#siteRow:not([hidden])) #wordPane .row{min-height:30px}
+ body:has(#siteRow:not([hidden])) .modes{margin-bottom:5px}
+ body:has(#siteRow:not([hidden])) #linePane .offline{padding-block:3px;margin-block:3px}
+ body:has(#siteRow:not([hidden])) .positionRow{margin-top:4px;padding-top:3px}
+ body:has(#siteRow:not([hidden])) .rangeLabel{padding-top:4px}
+ body:has(#siteRow:not([hidden])) #dual{height:113px;gap:3px;padding-bottom:6px}
+}
+/* Keep both lines legible in the preview at the largest slider values. */
+#dual .sub,#dual #lineSample{flex-shrink:0}
+#dual #lineSample{width:max-content;max-width:none;line-height:1.27}
+/* The player status and recovery controls appear only on an approved site. */
+#siteRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 6px}
+#siteRow:has(#siteProbe:not([hidden])){padding-block:5px;margin-bottom:6px}
+#siteRow:has(#siteProbe:not([hidden])) #siteStatus{display:none}
+#siteRow:has(#siteProbe:not([hidden])) #siteButton{padding-block:3px}
+#siteProbe,#toolButton,#siteRow #detection,#syncLine,#syncLine>div{display:flex;align-items:center}
+#siteProbe{grid-column:1/-1;justify-content:space-between;min-height:22px}
+#siteRow #detection{gap:6px;font-size:12px;font-weight:580;color:#52685f}
+#detection::before{display:block;content:"";height:7px;width:7px;border-radius:50%;background:#bc782c}
+#siteRow #detection.live{color:#135747}
+#detection.live::before{background:#147855}
+#toolButton{gap:1px;color:var(--green);border-radius:4px}
+#siteRow #toolButton span{font-size:13px;font-weight:710;color:var(--green)}
+#siteRow #detection:lang(fa),#siteRow #toolButton span:lang(fa){font-size:14px}
+#toolButton:hover span{text-decoration:underline;text-underline-offset:2px}
+#toolButton[aria-expanded=true] svg{transform:rotate(180deg)}
+[dir=rtl] #toolButton[aria-expanded=true] svg{transform:none}
+body:has(#siteProbe:not([hidden])) figcaption{display:none}
+body:has(#siteProbe:not([hidden])) #wordPane .scene{height:126px;margin-bottom:4px}
+#toolPane{padding:4px 0 10px}
+#toolTitle{font-size:19px;font-weight:720;margin:1px 1px 4px}
+#toolHelp,.toolNote{font-size:13px;line-height:1.45;color:var(--muted);margin:0 1px}
+#sourceList{display:grid;gap:7px;margin:10px 0}
+#sourceList button{display:flex;align-items:center;gap:11px;padding:9px 11px;text-align:start;border:1px solid var(--line);border-radius:12px;background:#fff}
+#sourceList button[aria-pressed=true]{border-color:#499782;background:#f0f8f4}
+#sourceList button[aria-pressed=true]::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px #cae8d9;flex:none;margin-inline-end:4px}
+#sourceList button:not(:disabled):hover{background:#e7f3ed;border-color:#86beab}
+#sourceList button svg{color:var(--green)}
+#sourceList button span{flex:1}
+#sourceList button b{font-size:15px;font-weight:710;display:block}
+#sourceList button small{display:block;color:var(--muted);font-size:13px;font-weight:500;line-height:1.38}
+#sourceList button small:lang(fa),.toolNote:lang(fa),#toolHelp:lang(fa){font-size:14px}
+#syncLine{justify-content:space-between;gap:6px;margin:10px 1px}
+#syncLine label{font-size:13px;font-weight:660}
+#syncLine>div{gap:4px}
+#syncLine input,#syncLine button{border:1px solid #c8d9d0;border-radius:7px;text-align:center;font:650 14px/1.4 var(--english);height:31px}
+#syncLine button{background:#eaf3ef;padding:2px 8px;color:var(--green)}
+#syncLine input{width:77px}
+#syncLine button:hover{background:#d4ebdf}
+#toolPane:has(#readTrack:not([hidden])) #sourceList{gap:5px;margin:6px 0}
+#toolPane:has(#readTrack:not([hidden])) #sourceList button{padding-block:5px}
+#toolPane:has(#readTrack:not([hidden])) #sourceNote{display:none}
+#warning{margin-bottom:6px}
+body:has(#warning:not([hidden])):has(#siteRow:not([hidden])) figure{display:none}
+@media(max-height:574px){
+ body:has(#siteProbe:not([hidden])) #wordPane .scene{height:118px}
+ #toolPane{padding-block:0 6px}
+ #sourceList{gap:5px;margin:6px 0}
+ #sourceList button{padding-block:6px}
+ #syncLine{margin:6px 1px}
+}
+
+#potControl{margin:2px 0 10px}
+#potOpen{display:flex;width:100%;height:36px;align-items:center;justify-content:center;gap:8px;background:#e1f3e9;border-radius:10px;color:#095745;font:700 14px/1.3 var(--english),var(--persian)}
+#potOpen svg{stroke:none}
+#potOpen:hover,#potOpen:focus-visible{background:#ceeede}
+#potOpen:disabled{opacity:.7;cursor:progress}
+#potStatus{color:var(--green);font-size:13px;margin:5px 0}
+#potStatus[data-state=error]{color:#854308}
+
+/* Keep the popup's language and help controls within short Chrome windows. */
+@media(max-height:580px){
+ body:has(#potControl:not([hidden])) .top{margin-bottom:5px}
+ #potControl{margin:0 0 6px}
+ body:has(#potControl:not([hidden])) .modes{margin-block:3px 5px}
+ body:has(#potControl:not([hidden])) #wordPane .scene{height:117px;margin-bottom:3px}
+ body:has(#potControl:not([hidden])) .row{min-height:30px;padding-block:2px}
+ body:has(#potControl:not([hidden])) .target-picker{margin-bottom:5px}
+ body:has(#potControl:not([hidden])) #dual{height:112px;margin-bottom:2px}
+}
+
+.contacts{flex:1 0 100%;display:flex;align-items:center;justify-content:space-between;gap:3px;border-radius:9px;background:#edf4ef;color:#244d43;font:600 12.5px/1.3 var(--english)}
+.contacts::before{content:"";width:1px;height:14px;background:#c7d9cf;order:1}
+.contacts a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:0 8px;flex:auto;white-space:nowrap;border-radius:8px;user-select:text;outline-offset:0}
+.contacts a:last-child{order:2}
+.contacts svg{color:var(--green)}
+.contacts a:hover,.contacts a:focus-visible{background:#dceee4;color:#094d40;text-decoration:underline;text-underline-offset:3px}
+@media(max-height:574px){
+ footer{row-gap:3px}
+ .contacts a{min-height:30px}
+}
+@media(max-height:555px){
+ body:has(#potControl:not([hidden]),#siteRow:not([hidden])){
+   padding-block:4px;
+   .top{margin-bottom:3px}
+   .modes{margin-block:1px 3px}
+   .help{padding-block:0}
+   .offline{margin-block:3px;padding-block:3px}
+   footer{padding-top:1px}
+ }
+}
+/* Some toolbar popups provide only about 510px of vertical space. */
+@media(max-height:539px){
+ .brand img{width:32px;height:32px}
+ figcaption{display:none}
+ .contacts a{min-height:28px}
+ #siteRow,#siteRow:has(#siteProbe:not([hidden])){padding-block:2px;row-gap:1px;margin-bottom:3px}
+ body:has(#siteRow:not([hidden])) #wordPane .scene{height:110px;padding-bottom:6px}
+ body:has(#siteRow:not([hidden])) #wordPane .row:last-child{min-height:35px}
+ #linePane>.row{min-height:26px;padding-bottom:2px}
+ #linePane :is(.help,.offline){line-height:1.3}
+ body #linePane .positionRow{margin-top:2px;padding-block:1px}
+ body #linePane .rangeLabel{padding-block:1px}
+}

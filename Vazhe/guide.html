@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Vazhe · Try English caption translation</title>
+<link rel="icon" href="icons/48.png">
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="guide.css">
+<script defer src="lexicon.js"></script>
+<script defer src="targets.js"></script>
+<script defer src="language.js"></script>
+<script defer src="bubble.js"></script>
+<script defer src="preview.js"></script>
+<script defer src="study.js"></script>
+<script defer src="dialog.js"></script>
+<script defer src="subtitles.js"></script>
+<script defer src="captions.js"></script>
+<script defer src="guide.js"></script>
+</head>
+<body>
+<div class="page">
+<header class="top">
+  <div class="brand"><img src="icons/128.png" alt=""><span class="name">Vazhe</span><span class="name-fa" lang="fa" dir="rtl">واژه</span></div>
+  <nav>
+    <button id="locale" class="lang-toggle">
+      <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.1" ry="9"/><path d="M3 12h18"/></svg>
+      <span id="switch-text" lang="fa">فارسی</span>
+    </button>
+    <a href="https://www.youtube.com/" class="primary" target="_blank" rel="noopener noreferrer">
+     <span data-text="open">Open YouTube</span>
+     <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" class="mirror"><path d="M5 15 15 5H6m9 0v9"/></svg>
+    </a>
+  </nav>
+</header>
+<main>
+ <section class="intro">
+   <h1><span data-text="title">English captions.</span> <em data-text="accent">Six languages.</em></h1>
+   <p data-text="subtitle">Choose a language. Hover over an English word to translate it, or click to hear it in a video.</p>
+ </section>
+ <div class="columns">
+  <section class="demo">
+   <label class="target-picker" for="target">
+    <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h12M8 2.5V5M5 8c1.8 3.9 4 6 7 7.5M12 5C11 10 8 14 3 16.5M12 21l4.6-11H18l4.4 11M13.8 17h6.8"/></svg>
+    <span data-text="translate">Translate to</span>
+    <select id="target" autocomplete="off"></select>
+  </label>
+   <div class="scene html5-video-player" lang="en" dir="ltr" id="demo">
+    <div class="ytp-caption-window-container">
+     <div class="caption-window" lang="en">
+      <div class="captions-text"><span class="caption-visual-line sub"><span class="ytp-caption-segment" id="sentence" tabindex="0" aria-label="Sample caption. Use the left and right arrows to explore words.">The mountains look beautiful today.</span></span></div>
+     </div>
+    </div>
+   </div>
+   <div class="deck">
+    <div class="pager" dir="ltr">
+     <button id="prev" aria-label="Previous caption"><svg width="18" height="18" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button>
+     <span id="count" aria-live="polite">1 / 6</span>
+     <button id="next" aria-label="Next caption"><svg width="18" height="18" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button>
+    </div>
+    <button class="foot-link" type="button" id="own" aria-expanded="false" aria-controls="custom">
+     <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 4 16l-1 5 5-1L19 9m-4-4 2-2a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3l-2 2ZM14 6l4 4M13 21h8"/></svg>
+     <span data-text="custom">Try your own sentence</span>
+    </button>
+   </div>
+   <form id="custom" hidden>
+     <label for="input" data-text="inputLabel">Type a short English sentence</label>
+     <div class="edit">
+       <input id="input" type="text" spellcheck="false" dir="ltr" lang="en" autocomplete="off" maxlength="100" required placeholder="What are you looking for?">
+       <button class="primary" type="submit" data-text="try">Try it</button>
+     </div>
+     <p id="error" role="alert" hidden></p>
+   </form>
+  </section>
+  <section class="instructions" id="install">
+   <h2 data-text="setup">Set up Vazhe</h2>
+   <div id="platform" role="group" aria-label="Browser" dir="ltr">
+    <button type="button" data-browser="chrome">Chrome</button>
+    <button type="button" data-browser="edge">Edge</button>
+    <button type="button" data-browser="firefox">Firefox</button>
+   </div>
+   <ol>
+    <li><div>
+      <h3 data-text="step1">Open the extensions page</h3>
+      <p data-text="step1body">Paste this address into the Chrome address bar and press Enter.</p>
+      <button class="copy" id="copy-url">
+        <code dir="ltr">chrome://extensions</code>
+        <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><rect width="13" height="13" rx="2" x="8" y="8"/><path d="M4 16H3a1 1 0 0 1-1-1V4a2 2 0 0 1 2-2h11a1 1 0 0 1 1 1v1"/></svg>
+      </button>
+     </div></li>
+    <li><div>
+      <h3 data-text="step2">Load the Vazhe folder</h3>
+      <p data-text="step2body">Turn on Developer mode, choose Load unpacked, then select the folder containing manifest.json.</p>
+      <button class="copy" id="copy-path">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a1 1 0 0 1 1-1h5l3 3h8a1 1 0 0 1 1 1v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Zm0 3h18"/></svg>
+        <span data-text="copy">Copy folder path</span>
+      </button>
+     </div></li>
+    <li><div>
+      <h3 data-text="step3">Turn on English captions</h3>
+      <p data-text="step3body">Refresh YouTube. Click CC and choose English under Settings → Subtitles/CC. Hover for a meaning or click for video examples.</p>
+    </div></li>
+   </ol>
+  </section>
+  <section class="instructions" id="usage" hidden>
+   <h2 data-text="usage">Watch and practice</h2>
+   <ol>
+    <li><div><h3 data-text="watch">Play a captioned video</h3><p data-text="watchBody">Refresh any YouTube tab you had open when you installed Vazhe.</p></div></li>
+    <li><div><h3 data-text="step3">Turn on English captions</h3><p data-text="ccBody">Click CC. Under Settings → Subtitles/CC, select English or English (auto-generated).</p></div></li>
+    <li><div><h3 data-text="point">Hover to translate, click for clips</h3><p data-text="pointBody">Choose any example to play that line once. Replay it, slow it down, or click another word in the line. Press Esc to return.</p></div></li>
+    <li><div><h3 data-text="pin">Choose your language</h3><p data-text="pinBody">Open Vazhe in the toolbar and use Translate to. You can also change the text size, show IPA or pause on hover.</p></div></li>
+   </ol>
+   <div class="practice">
+    <button type="button" id="practiceFa" aria-pressed="false" class="foot-link">Show Farsi line</button>
+    <a href="words.html" target="_blank" class="foot-link" rel="noopener"><svg class="saved-icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.2 3.1 6.38 7.06 1-5.11 4.94 1.24 7L12 18.2l-6.29 3.32 1.24-7-5.1-4.94 7.05-1Z"/></svg><span data-text="hardList">Hard Words</span></a>
+   </div>
+   <p id="disabled" hidden data-text="disabled">Vazhe is off. Switch it on in the toolbar to use it on videos.</p>
+  </section>
+ </div>
+ <div id="status" role="status" hidden></div>
+ <div id="fallback" hidden><label for="manual-copy" data-text="manual">Press Ctrl+C to copy</label><input id="manual-copy" dir="ltr" readonly></div>
+ <section class="more">
+  <details>
+   <summary data-text="leitner">How do I use Leitner?</summary>
+   <p data-text="leitnerBody">Star a subtitle word or Alt-click it to save without stopping. Open Leitner → My Words → Hard. Click the word for clips, or choose Review. Everyday English starts with the first 2,000 NGSL words. You can search all 2,809 and add more at any time.</p>
+   <p class="sources"><a href="SETUP.html" target="_blank" rel="noopener" data-text="quick">Visual setup guide</a> · <a href="SETUP.txt" target="_blank" rel="noopener" data-text="plain">Text guide</a></p>
+  </details>
+  <details>
+   <summary data-text="fullFa">How do I add a full Farsi line?</summary>
+   <p data-text="fullBody">In the Vazhe toolbar, choose Subtitles and turn on Full Farsi subtitles. Select English captions in the player. Drag the Farsi line anywhere in the video tab or frame. You can also focus it and use the arrow keys. Double-click it, press Home or use Reset position to put it back. Adjust its size with the slider. Your word language stays separate.</p>
+   <p data-text="lineModel">The English-to-Farsi model runs on this device. The first line may take a few seconds. Machine translation can misread idioms and partial sentences, especially on live or automatic captions.</p>
+   <p class="sources"><a href="licenses/Offline.txt" target="_blank" rel="noopener" data-text="modelCredit">Offline model and license</a></p>
+  </details>
+  <details>
+   <summary data-text="savedTitle">How do I save a hard word?</summary>
+   <p data-text="savedBody">Click a word in the English subtitle, then select the star next to it. Open Hard Words from the toolbar to search, sort, or practice. Click any saved word for another mix of examples, or choose Random word. Click a filled star to remove a word. The review page offers Undo.</p>
+   <p data-text="savedPrivacy">Export list saves the starred words and dates. Leitner keeps separate local cards with Farsi meanings, saved lines, video links, times and review history. Removing a star leaves those cards intact. Reveal the meaning and choose the pencil to edit or remove a card. Use Leitner → ⋯ → Export decks for a private backup before removing the extension.</p>
+  </details>
+  <details>
+   <summary data-text="otherTitle">Can I use Vazhe outside YouTube?</summary>
+   <p data-text="otherBody">Yes. Open the video page, choose Vazhe in the toolbar and click Enable here. Allow access to that site, then turn on English subtitles. Disable here removes that permission. YouTube works automatically.</p>
+   <p data-text="otherPlayer">For HDRezka or another PlayerJS player, choose English in CC and wait for dialogue. Open Vazhe to check whether it sees the subtitles. If you see a separate Player entry in the site menu, choose it and enable that host as well.</p>
+   <p data-text="otherPick">If hovering does nothing, pause on an English line. Choose Subtitle tools → Pick a line and click the highlighted subtitle. Esc cancels. Vazhe remembers the layout on that site. Choose Detect automatically to forget it.</p>
+   <p data-text="otherFile">When available, choose Use the player’s English track for a clickable copy. Or open a matching English SRT or VTT file up to 2 MB. Use +0.5 if the text is early and −0.5 if it is late. The file stays on your device. Reloading the page clears it.</p>
+   <p data-text="otherLimits">Captions painted into the picture need a separate text track or subtitle file. Some protected players and picture-in-picture windows do not expose the video. Vazhe does not record the screen.</p>
+   <div id="siteManager" hidden>
+    <h3 data-text="enabledSites">Sites you’ve enabled</h3>
+    <ul id="enabledSites" aria-live="polite"></ul>
+   </div>
+  </details>
+  <details>
+   <summary data-text="mixTitle">How do I get different examples?</summary>
+   <p data-text="mixBody">Select Shuffle for a new order, filter by type, or scroll for more lines. Vazhe prioritizes different videos before replaying the same source. Common words have hundreds of examples. Some rare words have only a few or none. The optional YouGlish link searches outside the extension.</p>
+  </details>
+  <details>
+   <summary data-text="clips">How do video examples work?</summary>
+   <p data-text="clipBody">Click a caption word to pause YouTube. Choose a line from the list and listen for the highlighted word. Use the play button to replay it, the arrows to change examples, and 1× to change speed. Hover over another word below the clip to see its meaning, or click it to explore. Close with × or Esc. If you had already paused YouTube, it stays paused.</p>
+   <p data-text="clipSource">The list comes from a local selection of captioned videos. Coverage varies. Other forms are labeled separately. An ellipsis marks a sentence fragment. Timing follows the original captions or speech estimates and can be slightly off. Playing a clip needs an internet connection to its publisher. If a source is unavailable, try a different line. Choosing YouGlish sends that word to a separate website.</p>
+   <p class="sources"><a href="licenses/Video-examples.txt" target="_blank" rel="noopener" data-text="clipCredit">Video sources and licenses</a></p>
+  </details>
+  <details>
+   <summary data-text="change">How do I switch languages?</summary>
+   <p data-text="changeBody">Use Translate to here or in the toolbar to select Farsi, Spanish, Italian, Simplified Chinese, Russian or Japanese. Keep YouTube captions in English. The English / فارسی button changes the controls separately. The standalone demo doesn’t update your browser until you load the extension.</p>
+   <p class="sources"><a href="licenses/translations.txt" target="_blank" rel="noopener" data-text="translationCredits">Translation sources and licenses</a></p>
+  </details>
+  <details>
+   <summary data-text="help">What if a translation doesn’t appear?</summary>
+   <p data-text="helpBody">Confirm that Vazhe is on, refresh the tab, and check that English text appears when you enable CC. Subtitles drawn into the video image and captions in picture-in-picture windows cannot be read. Some rare words and names are missing from the dictionary.</p>
+  </details>
+  <details>
+   <summary data-text="tips">How do I pause on hover or change the text size?</summary>
+   <p data-text="tipsBody">Open your browser’s Extensions menu and choose Vazhe. Pause on hover is optional. It resumes playback when you leave a word if the extension paused it. Use − and + for translation size. Phrase meanings and phonetic spelling (IPA) have their own switches.</p>
+  </details>
+  <details>
+   <summary data-text="privacy">How are the translations made?</summary>
+   <p data-text="privacyBody">Vazhe looks up visible words in a local dictionary. You may see multiple meanings, a base form, or a separate phrase. Meanings depend on context. IPA shows one approximate American pronunciation where available. Preferences stay in this browser profile. Vazhe sends no words or captions to a translation service and keeps no lookup history.</p>
+   <p class="sources"><a href="licenses/dictionary.txt" target="_blank" rel="noopener" data-text="sources">Dictionary sources and licenses</a><span> · </span><a href="licenses/vazirmatn.txt" target="_blank" rel="noopener" lang="en">Vazirmatn</a><span> · </span><a href="licenses/dm-sans.txt" target="_blank" rel="noopener" lang="en">DM Sans</a></p>
+  </details>
+ </section>
+</main>
+<footer>
+ <div><svg viewBox="0 0 24 24" width="17" height="17"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg><span data-text="private">Offline dictionary · No account required</span></div>
+ <span id="totals" dir="auto"></span>
+</footer>
+</div>
+</body>
+</html>

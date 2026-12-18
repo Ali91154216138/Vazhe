@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vazhe · Subtitle Translator</title>
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="popup.css">
+<script defer src="lexicon.js"></script>
+<script defer src="targets.js"></script>
+<script defer src="language.js"></script>
+<script defer src="bubble.js"></script>
+<script defer src="study.js"></script>
+<script defer src="sources.js"></script>
+<script defer src="popup.js"></script>
+<script defer src="potplayer.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="icons/48.png" alt=""><span class="name">Vazhe</span><span class="name-fa" lang="fa" dir="rtl">واژه</span></div>
+  <label class="power"><span id="power-text">On</span>
+    <input class="toggle" type="checkbox" id="enabled" role="switch" aria-label="Translate English captions" checked>
+  </label>
+</header>
+<main>
+  <div id="potControl" hidden>
+    <button id="potOpen" type="button">
+      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><rect width="20" height="20" rx="5" fill="#ffca3c"/><path d="M7 4.8L15 10l-8 5.2Z" fill="#31280e"/></svg>
+      <span>Open in PotPlayer</span>
+    </button>
+    <div id="potStatus" role="status" hidden></div>
+  </div>
+  <div id="siteRow" hidden>
+    <div><b id="hostname" dir="ltr"></b><select id="siteChoice" dir="ltr" hidden></select><span id="siteStatus"></span></div>
+    <button type="button" id="siteButton"></button>
+    <div id="siteProbe" hidden>
+      <span id="detection" role="status"></span>
+      <button id="toolButton" type="button" aria-controls="toolPane" aria-expanded="false">
+        <span data-label="tools">Subtitle tools</span>
+        <svg viewBox="0 0 20 20" width="14" height="14" class="mirror" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg>
+      </button>
+    </div>
+  </div>
+  <section id="toolPane" hidden aria-labelledby="toolTitle">
+    <h1 id="toolTitle" data-label="source">English subtitle source</h1>
+    <p id="toolHelp" data-label="sourceHint"></p>
+    <div id="sourceList">
+      <button type="button" id="autoLine" aria-pressed="true">
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M4 10V6a2 2 0 0 1 2-2h4m4 0h4a2 2 0 0 1 2 2v4M4 14v4a2 2 0 0 0 2 2h4m4 0h4a2 2 0 0 0 2-2v-4M7.5 12h9"/></svg>
+        <span><b data-label="automatic"></b><small data-label="autoHint"></small></span>
+      </button>
+      <button type="button" id="pickLine" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="m6 6 6 15 2-6 6-3L6 6Zm9 9 5 5M3 8H1m7-5V1m4 4 2-2M3 3l1 1"/></svg>
+        <span><b data-label="pick"></b><small data-label="pickHint"></small></span>
+      </button>
+      <button type="button" id="readTrack" aria-pressed="false" hidden>
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M6 14h4m3 0h5m-12 3h7m3 0h2"/></svg>
+        <span><b data-label="playerTrack"></b><small data-label="trackHint"></small></span>
+      </button>
+      <button type="button" id="loadLine" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M6 2.8h8l5 5v12A1.2 1.2 0 0 1 17.8 21H6.2A1.2 1.2 0 0 1 5 19.8V4a1.2 1.2 0 0 1 1-1.2ZM14 3v5h5M8.5 12h7m-7 4h4"/></svg>
+        <span><b data-label="file"></b><small id="fileInfo" data-label="fileHint"></small></span>
+      </button>
+      <input type="file" id="lineFile" accept=".srt,.vtt,text/vtt,application/x-subrip" hidden>
+    </div>
+    <div id="syncLine" hidden>
+      <label for="delay" data-label="delay"></label>
+      <div dir="ltr">
+        <button id="earlier" type="button">−0.5</button>
+        <input id="delay" type="number" min="-600" max="600" step="0.1" value="0">
+        <button id="later" type="button">+0.5</button>
+      </div>
+    </div>
+    <p class="toolNote" id="sourceNote"></p>
+  </section>
+  <nav class="modes">
+    <div class="tabs">
+      <button type="button" id="wordTab" aria-pressed="true" aria-controls="wordPane" data-label="words">Words</button>
+      <button type="button" id="lineTab" aria-pressed="false" aria-controls="linePane" data-label="lines">Subtitles</button>
+      <a id="leitnerTab" href="leitner.html" target="_blank" rel="noopener" data-label="leitner">Leitner</a>
+    </div>
+    <a id="review" href="words.html" target="_blank" rel="noopener">
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.2 3.1 6.38 7.06 1-5.11 4.94 1.24 7L12 18.2l-6.29 3.32 1.24-7-5.1-4.94 7.05-1Z"/></svg>
+      <span data-label="review">Hard Words</span><b id="savedCount" hidden></b>
+    </a>
+  </nav>
+  <section id="wordPane">
+  <label class="target-picker" for="target">
+    <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h12M8 2.5V5M5 8c1.8 3.9 4 6 7 7.5M12 5C11 10 8 14 3 16.5M12 21l4.6-11H18l4.4 11M13.8 17h6.8"/></svg>
+    <span data-label="translate">Translate to</span>
+    <select id="target" autocomplete="off"></select>
+  </label>
+  <figure>
+    <div class="scene" lang="en" dir="ltr">
+      <div class="sub" id="example"><button>The</button> <button>sky</button> <button>is</button> <button>beautiful</button>.</div>
+    </div>
+    <figcaption>
+      <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 6 16 2.5-7.5L20 10zM13 13l7 7"/></svg>
+      <span data-label="try">Hover over a word to try it</span>
+    </figcaption>
+  </figure>
+  <div class="rows">
+    <label class="row" for="examples">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3.5"/><path d="M10 9 15 12 10 15Z" fill="currentColor" stroke-width="1.3"/></svg>
+      <span class="label" data-label="examples">Click for video examples</span>
+      <input class="toggle" type="checkbox" id="examples" role="switch" checked>
+    </label>
+    <label class="row" for="pause">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.8v6.4M14 8.8v6.4" stroke-width="2.4"/></svg>
+      <span class="label" data-label="pause">Pause on hover</span>
+      <input class="toggle" type="checkbox" id="pause" role="switch">
+    </label>
+    <label class="row" for="phrases">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.1 8H7a5 5 0 0 0 0 10h2.1m6-10H17a5 5 0 1 1 0 10h-2.1m-7.1-5h8.4" transform="translate(0 -1)"/></svg>
+      <span class="label" data-label="phrases">Phrase meanings</span>
+      <input class="toggle" type="checkbox" id="phrases" role="switch" checked>
+    </label>
+    <label class="row" for="ipa">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4m4.5-8v12M12 3v18m4.5-14v10M21 10v4"/></svg>
+      <span class="label" data-label="ipa">Pronunciation (IPA)</span>
+      <input class="toggle" type="checkbox" id="ipa" role="switch">
+    </label>
+    <div class="row">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18 8.5 5l5.4 13m-9-4.7h7.2M15 18l3.3-8 3.3 8m-5-2.4h3.5"/></svg>
+      <span class="label" id="size-label" data-label="size">Translation size</span>
+      <div class="size" role="group" aria-labelledby="size-label" dir="ltr">
+        <button type="button" id="smaller" aria-label="Smaller"><svg width="15" height="15" viewBox="0 0 16 16"><path d="M3 8h10"/></svg></button>
+        <output id="current-size" aria-live="polite">21</output>
+        <button type="button" id="larger" aria-label="Larger"><svg width="15" height="15" viewBox="0 0 16 16"><path d="M3 8h10M8 3v10"/></svg></button>
+      </div>
+    </div>
+  </div>
+  </section>
+  <section id="linePane" hidden>
+    <label class="row" for="subtitles">
+      <span class="label" data-label="subtitleSwitch">Full Farsi subtitles</span>
+      <input type="checkbox" role="switch" class="toggle" id="subtitles">
+    </label>
+    <div class="scene" id="dual" dir="ltr">
+      <span lang="fa" dir="rtl" id="lineSample">آسمان زیباست.</span>
+      <div class="sub" lang="en">The sky is beautiful.</div>
+    </div>
+    <div class="rangeLabel">
+      <label for="subtitleSize" data-label="lineSize">Farsi text size</label>
+      <output for="subtitleSize" id="currentLineSize"></output>
+    </div>
+    <input type="range" id="subtitleSize" min="14" max="56" value="25" step="1" dir="ltr">
+    <div class="positionRow"><span data-label="position">Position</span><button type="button" id="resetPosition">
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9a8.5 8.5 0 1 1 .5 7M4 4v5h5"/></svg><span data-label="reset">Reset position</span>
+    </button></div>
+    <p class="help" data-label="move">Drag the Farsi line on the video. Double-click to reset it.</p>
+    <div class="offline"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg><span data-label="offline"></span></div>
+  </section>
+  <p id="warning" role="alert" hidden></p>
+</main>
+<footer>
+ <a href="quick-guide.html" class="foot-link" target="_blank" rel="noopener">
+  <span data-label="help">How to use</span>
+  <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" class="mirror"><path d="M5 15 15 5H6m9 0v9"/></svg>
+ </a>
+ <button type="button" class="lang-toggle" id="locale" title="فارسی">
+   <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.1" ry="9"/><path d="M3 12h18"/></svg>
+   <span lang="fa">فارسی</span>
+ </button>
+ <div class="contacts" dir="ltr" lang="en">
+   <a href="mailto:alireza911542@gmail.com" title="Email Alireza Sharifi">
+     <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 8 6a1.7 1.7 0 0 0 2 0l8-6"/></svg>
+     alireza911542@gmail.com
+   </a>
+   <a href="https://github.com/Ali91154216138" target="_blank" rel="noopener noreferrer" title="Alireza Sharifi on GitHub">
+     <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.1.79-.25.79-.56l-.01-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.74-1.55-2.58-.29-5.28-1.29-5.28-5.73 0-1.27.45-2.3 1.19-3.12-.12-.3-.51-1.48.12-3.08 0 0 .98-.31 3.19 1.19a11 11 0 0 1 5.8 0c2.21-1.5 3.19-1.19 3.19-1.19.63 1.6.24 2.78.12 3.08.74.82 1.19 1.85 1.19 3.12 0 4.45-2.71 5.43-5.29 5.72.42.36.79 1.06.79 2.15l-.01 3.19c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+     @Ali91154216138
+   </a>
+ </div>
+</footer>
+</body>
+</html>

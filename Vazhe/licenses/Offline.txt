@@ -1,0 +1,47 @@
+Vazhe  |  English-to-Persian offline translation
+Version 4.0.0
+
+Vazhe ships a copy of the Firefox Translations en → fa model and a
+WebAssembly build of Bergamot Translator. These components load locally.
+No Mozilla or other translation service receives the viewer's text.
+
+Mozilla Firefox Translations
+Model files distributed under the Mozilla Public License, version 2.0.
+The model files are included unmodified, in their original binary form.
+The license text accompanies these files in licenses/MPL-2.0.txt.
+
+Training code, documentation and public model registry
+https://github.com/mozilla/translations
+https://mozilla.github.io/translations/model-registry/
+https://firefox.settings.services.mozilla.com/v1/buckets/main/collections/translations-models/records
+
+English to Persian, version 1.1, Firefox Remote Settings. Each SHA-256
+checksum was verified against the original attachment record.
+
+model.enfa.intgemm.alphas.bin
+456ad3952bcc59d208c76baba4dcef340ee4239416bd760d6fec27f9a16228f8
+
+lex.50.50.enfa.s2t.bin
+8542e7fb2bfa3a11b89f8392b8adb0dbbf863cd34569488b7c4535a91c3ae6b4
+
+vocab.enfa.spm
+6435d3d9d766159fe192ab90892540b438ad7adb7ab4ea4049f68d0b4cdea3bd
+
+Bergamot Translator, The Bergamot Project Consortium and contributors
+MPL-2.0, with the licenses of its component libraries as provided upstream.
+Source code, build instructions, dependencies and notices are available at
+https://github.com/browsermt/bergamot-translator
+https://github.com/browsermt/bergamot-translator/tree/8cc5d0495479c9ec56eafafd6bcd7fb5b929ca98
+https://registry.npmjs.org/@browsermt/bergamot-translator/-/bergamot-translator-0.4.9.tgz
+
+The package @browsermt/bergamot-translator 0.4.9 supplies the WebAssembly
+binary in offline/bergamot.wasm, unchanged from its original build. The
+package's generated JavaScript bindings in offline/bergamot.js are wrapped
+in a function for local initialization. offline/translator.js adapts the
+upstream bindings for a single language pair and is provided in source form
+under MPL-2.0. The browser uses the portable WebAssembly implementation.
+No external code or weights are fetched when you enable this feature.
+
+The copyright in the model and engine belongs to their respective authors.
+Their licenses are separate from those of the video examples, dictionaries,
+fonts and the rest of this extension. No endorsement is implied.

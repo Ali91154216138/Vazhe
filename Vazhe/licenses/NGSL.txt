@@ -1,0 +1,18 @@
+NGSL 1.2 · New General Service List
+Charles Browne, Brent Culligan and Joseph Phillips
+https://www.newgeneralservicelist.com/new-general-service-list
+
+Source files from the NGSL Project
+https://www.newgeneralservicelist.com/s/NGSL_12_stats.csv
+https://www.newgeneralservicelist.com/s/NGSL_12_alphabetized_description.txt
+
+The 2,809 headwords in ngsl.js are ordered by the official SFI Rank.
+The alphabetical file supplies the display case (true and false in lowercase).
+Statistics and definitions were omitted. Vazhe uses the first 2,000 ranks as a
+starter selection. The remaining words retain their original ranks.
+
+The list and this adaptation are licensed under Creative Commons
+Attribution-ShareAlike 4.0 International (CC BY-SA 4.0).
+https://creativecommons.org/licenses/by-sa/4.0/
+This license applies to the word list. The Farsi dictionary and video examples
+are separate resources with their own notices. No endorsement is implied.

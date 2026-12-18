@@ -1,0 +1,78 @@
+{
+  "manifest_version": 3,
+  "name": "Vazhe — Subtitle Translator",
+  "description": "Translate English captions on YouTube and sites you choose. Add a Farsi line, save hard words and replay real video examples.",
+  "version": "5.0.3",
+  "minimum_chrome_version": "120",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_title": "Vazhe · Translate English captions",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "nativeMessaging"
+  ],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "background": {"service_worker":"background.js"},
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; connect-src 'self'; base-uri 'none'; frame-src 'self'; media-src https://www.nps.gov https://images-assets.nasa.gov https://ocw.mit.edu https://voa-video.voanews.eu"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "fonts/vazirmatn.woff2",
+        "fonts/dm-sans.woff2",
+        "examples.html",
+        "translations/es.js",
+        "translations/it.js",
+        "translations/zh.js",
+        "translations/ru.js",
+        "translations/ja.js",
+        "fonts/zh.woff2",
+        "fonts/ja.woff2"
+      ],
+      "matches": [
+        "https://*/*",
+        "http://*/*"
+      ]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://youtube.com/*",
+        "https://m.youtube.com/*",
+        "https://www.youtube-nocookie.com/embed/*",
+        "https://youtube-nocookie.com/embed/*"
+      ],
+      "all_frames": true,
+      "run_at": "document_end",
+      "js": [
+        "lexicon.js",
+        "targets.js",
+        "language.js",
+        "bubble.js",
+        "study.js",
+        "dialog.js",
+        "subtitles.js",
+        "captions.js",
+        "potplayer.js"
+      ]
+    }
+  ]
+}

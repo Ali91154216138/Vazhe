@@ -1,0 +1,3 @@
+a122b1bd3bdbddf3c64751be11129e10de6d8b0fa18eb636c786c36bed2937be  Vazhe-Chrome-Edge.zip
+62c4668ae4f08fe3c4ff6138cdeabbedac75c4f5e611c308648b2dbf28f512c8  Vazhe-Firefox.zip
+bd4d22740a443473b8c0e8af2e84c547b2e92b5329b2609edeff773dee68ab69  Vazhe-Guide.html

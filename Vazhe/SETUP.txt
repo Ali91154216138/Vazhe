@@ -1,0 +1,68 @@
+VAZHE  |  Quick setup                                      فارسی در پایین
+Browser extension 5.0  •  Windows app 1.2
+
+BROWSER
+• Chrome / Edge — Extract “Vazhe chrome & Edge.zip”. Open chrome://extensions
+  or edge://extensions. Turn on Developer mode → Load unpacked → choose
+  the Vazhe folder containing manifest.json. Pin Vazhe and refresh video tabs.
+• Updating? Keep the same folder and extension. Click Reload, then refresh.
+• Firefox 140+ — Open about:debugging#/runtime/this-firefox → Load Temporary
+  Add-on → choose Vazhe-Firefox.zip. Repeat after restarting Firefox.
+
+WATCH
+Turn on English CC. In Vazhe → Words, choose a translation language.
+Hover for meaning, click for clips, star to save. Alt-click saves while playing.
+Subtitles adds a movable Farsi line. On other sites, choose Enable here.
+If captions are missed, use Subtitle tools → Pick a line or open an SRT/VTT.
+
+LEITNER  •  Browser only
+My Words → Hard holds saved meanings. Everyday English starts with 2,000
+words. Search all 2,809 or add the rest anytime. Click a word for clips.
+Choose Review or Review all. Seven successful days without a miss → Learned.
+Undo reverses the last review. Use ⋯ → Export decks before removing Vazhe
+or restarting temporary Firefox. The private backup includes lines and links.
+
+WINDOWS  •  Windows 11 x64
+Extract Vazhe-Windows.zip. Keep the folder together and run Vazhe.exe.
+Open a movie with English subtitles. In Watch choose the player window →
+On-screen text or Subtitle file → Start watching. Alt+Shift+V reopens Vazhe.
+For YouTube, paste a public link in Play YouTube Video and pick a player.
+Or click the yellow PotPlayer button in Chrome after running Vazhe.exe once.
+Keep Vazhe open for English captions. If needed, use How to use → Connect
+extension folder → manifest.json. Windows and browser word lists are separate.
+
+────────────────────────────────────────────────────────────────────
+
+واژه  |  راهنمای سریع
+
+مرورگر
+در کروم یا اج، فایل افزونه را از حالت فشرده خارج کنید. یکی از نشانی‌های زیر را باز کنید.
+chrome://extensions  •  edge://extensions
+حالت برنامه‌نویس را روشن کنید و با Load unpacked پوشهٔ Vazhe را که فایل
+manifest.json در آن است انتخاب کنید. برای به‌روزرسانی، همان پوشه را نگه دارید،
+روی Reload بزنید و صفحهٔ ویدیو را تازه کنید.
+برای فایرفاکس ۱۴۰ به بالا، نشانی زیر را باز کنید.
+about:debugging#/runtime/this-firefox
+با Load Temporary Add-on فایل Vazhe-Firefox.zip را انتخاب کنید.
+پس از راه‌اندازی دوبارهٔ فایرفاکس، نصب موقت را تکرار کنید.
+
+تماشا و مرور
+زیرنویس انگلیسی را روشن کنید. در «واژه‌ها» زبان ترجمه را انتخاب کنید.
+برای معنی، نشانگر را روی واژه ببرید. برای مثال کلیک کنید و با ستاره ذخیره کنید.
+برای ذخیره بدون توقف، Alt را نگه دارید و کلیک کنید. از «زیرنویس» خط فارسی را
+فعال و جابه‌جا کنید. در سایت‌های دیگر «فعال‌سازی» را بزنید. اگر خط پیدا نشد،
+در ابزار زیرنویس، خط را انتخاب یا فایل SRT یا VTT را باز کنید.
+در افزونه، «لایتنر ← واژه‌های من ← سخت» را باز کنید. روی واژه برای ویدیو و
+روی «مرور» برای کارت بزنید. انگلیسی روزمره با ۲٬۰۰۰ واژه شروع می‌شود و
+هر ۲٬۸۰۹ واژه قابل جست‌وجوست. هفت روز یادآوری بدون فراموشی یعنی یادگیری.
+پیش از حذف افزونه یا بستن فایرفاکس موقت، از منوی ⋯ خروجی بگیرید.
+فایل پشتیبان خصوصی است و جمله‌ها و پیوندها را هم دارد.
+
+ویندوز
+فایل Vazhe-Windows.zip را از حالت فشرده خارج و Vazhe.exe را اجرا کنید.
+فیلم را با زیرنویس انگلیسی باز کنید. در «تماشا» پنجرهٔ پخش‌کننده و سپس
+«متن روی تصویر» یا «فایل زیرنویس» را انتخاب کنید و «شروع تماشا» را بزنید.
+برای بازگشت Alt+Shift+V را بزنید. برای یوتیوب، پیوند عمومی را در «پخش ویدیوی
+یوتیوب» وارد کنید یا پس از یک بار اجرای واژه، دکمهٔ زرد PotPlayer را در کروم بزنید.
+واژه را باز نگه دارید. در صورت نیاز از «راهنما ← اتصال پوشهٔ افزونه» فایل
+manifest.json را انتخاب کنید. فهرست واژه‌های ویندوز و مرورگر جداست.
